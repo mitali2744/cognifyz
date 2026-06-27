@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognifyz Task 2</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #f0f4ff 0%, #dfeeff 100%);
+        color: #1a2b4d;
+      }
+      .page {
+        max-width: 860px;
+        margin: 40px auto;
+        padding: 24px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 18px;
+        box-shadow: 0 18px 40px rgba(24, 36, 74, 0.12);
+      }
+      h1 {
+        margin-top: 0;
+        text-align: center;
+      }
+      .panel {
+        display: grid;
+        gap: 20px;
+      }
+      .card {
+        padding: 18px;
+        border-radius: 14px;
+        background: #f8fbff;
+        border: 1px solid #d8e4f5;
+      }
+      label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #c5d1e4;
+        border-radius: 10px;
+        font-size: 15px;
+      }
+      button {
+        margin-top: 12px;
+        border: none;
+        padding: 12px 18px;
+        border-radius: 12px;
+        background: #3d7bfd;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .errors {
+        padding: 16px;
+        background: #ffebe7;
+        border: 1px solid #f5c2bb;
+        border-radius: 12px;
+        color: #9c1d14;
+      }
+      .submissions {
+        margin-top: 10px;
+      }
+      .submission-item {
+        padding: 14px;
+        border-radius: 12px;
+        background: #ffffff;
+        border: 1px solid #d7e2f2;
+      }
+      .submission-item + .submission-item {
+        margin-top: 12px;
+      }
+    </style>
+    <script>
+      function validateForm(event) {
+        const username = document.getElementById('username').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const age = parseInt(document.getElementById('age').value.trim(), 10);
+        const comments = document.getElementById('comments').value.trim();
+        const errors = [];
+
+        if (username.length < 4) {
+          errors.push('Username must be at least 4 characters long.');
+        }
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          errors.push('Enter a valid email address.');
+        }
+        if (Number.isNaN(age) || age < 13 || age > 100) {
+          errors.push('Age must be between 13 and 100.');
+        }
+        if (comments.length < 15) {
+          errors.push('Comments must be at least 15 characters long.');
+        }
+
+        const errorBox = document.getElementById('clientErrors');
+        errorBox.innerHTML = '';
+        if (errors.length > 0) {
+          event.preventDefault();
+          errorBox.style.display = 'block';
+          errorBox.innerHTML = '<strong>Fix these issues before submitting:</strong><ul>' + errors.map(err => '<li>' + err + '</li>').join('') + '</ul>';
+          return false;
+        }
+        errorBox.style.display = 'none';
+        errorBox.innerHTML = '';
+        return true;
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('taskForm').addEventListener('submit', validateForm);
+      });
+    </script>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Cognifyz Task 2</h1>
+      <div class="panel">
+        <div class="card">
+          <h2>User Feedback Form</h2>
+          <p>Complete the form and experience inline validation along with server validation.</p>
+
+          <div id="clientErrors" class="errors" style="display: none;"></div>
+
+          <% if (errors && errors.length) { %>
+          <div class="errors">
+            <strong>Server validation failed:</strong>
+            <ul>
+              <% errors.forEach((error) => { %>
+                <li><%= error %></li>
+              <% }); %>
+            </ul>
+          </div>
+          <% } %>
+
+          <form id="taskForm" action="/submit" method="POST">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" value="<%= formData.username || '' %>" />
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" value="<%= formData.email || '' %>" />
+
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="13" max="100" value="<%= formData.age || '' %>" />
+
+            <label for="comments">Comments</label>
+            <textarea id="comments" name="comments" rows="5"><%= formData.comments || '' %></textarea>
+
+            <button type="submit">Submit Feedback</button>
+          </form>
+        </div>
+
+        <div class="card submissions">
+          <h2>Recent Valid Submissions</h2>
+          <% if (submissions.length === 0) { %>
+            <p>No submissions yet. Submit the form to add one.</p>
+          <% } else { %>
+            <% submissions.forEach((item) => { %>
+            <div class="submission-item">
+              <div><strong><%= item.username %></strong> (<%= item.email %>)</div>
+              <div>Age: <%= item.age %></div>
+              <p><%= item.comments %></p>
+              <small>Submitted: <%= item.submittedAt.toLocaleString() %></small>
+            </div>
+            <% }); %>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

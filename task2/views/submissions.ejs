@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submissions - Cognifyz Task 2</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #eef5ff;
+        color: #102a44;
+      }
+      .container {
+        max-width: 860px;
+        margin: 40px auto;
+        padding: 24px;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 16px 30px rgba(13, 32, 63, 0.12);
+      }
+      h1 {
+        margin-top: 0;
+      }
+      .submission {
+        margin-top: 16px;
+        padding: 16px;
+        border-radius: 14px;
+        background: #f3f9ff;
+        border: 1px solid #c7def8;
+      }
+      .submission + .submission {
+        margin-top: 12px;
+      }
+      a {
+        display: inline-block;
+        margin-top: 20px;
+        color: #2d7bfd;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Submission Saved</h1>
+      <p>Your validated submission was saved in temporary server storage.</p>
+      <% submissions.forEach((item) => { %>
+      <div class="submission">
+        <strong><%= item.username %></strong> — <%= item.email %><br />
+        Age: <%= item.age %><br />
+        <p><%= item.comments %></p>
+        <small>Submitted on <%= item.submittedAt.toLocaleString() %></small>
+      </div>
+      <% }); %>
+      <a href="/">Return to the form</a>
+    </div>
+  </body>
+</html>

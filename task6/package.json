@@ -1,0 +1,15 @@
+{
+  "name": "cognifyz-task6",
+  "version": "1.0.0",
+  "description": "Level 3 Task 6 - Database integration and authentication",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.0",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "sqlite3": "^5.1.6"
+  }
+}

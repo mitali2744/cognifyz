@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognifyz Task 4</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-mQ93GRfow0iq6UQ2kZThDczS1d2V7M8Q8IbNQam1hFUiwMF6i3z1pE7WQcnXcN+6"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-primary px-4">
+        <a class="navbar-brand" href="#/home">Cognifyz Task 4</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#/home">Home</a></li>
+            <li class="nav-item"><a class="nav-link" href="#/form">Feedback</a></li>
+            <li class="nav-item"><a class="nav-link" href="#/submissions">Submissions</a></li>
+          </ul>
+        </div>
+      </nav>
+
+      <main class="container py-5" id="page-content"></main>
+    </div>
+
+    <template id="home-template">
+      <section class="text-center">
+        <div class="py-5">
+          <h1>Advanced Form Validation</h1>
+          <p class="lead">Client-side validation with live password strength checks and dynamic DOM updates.</p>
+          <div class="badge bg-info text-dark">Single-page client routing enabled</div>
+        </div>
+        <div class="row gx-4 gy-4 justify-content-center">
+          <div class="col-md-5">
+            <div class="card card-highlight p-4">
+              <h2>Why this works</h2>
+              <ul>
+                <li>Custom validation rules</li>
+                <li>Live feedback while typing</li>
+                <li>Page navigation without server refresh</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="card card-highlight p-4">
+              <h2>What you can do</h2>
+              <ul>
+                <li>Submit form entries</li>
+                <li>View and update recent submissions</li>
+                <li>See validation messages instantly</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="form-template">
+      <section>
+        <h2>Send Us Feedback</h2>
+        <p>Complete the form to see dynamic validation and interaction.</p>
+        <div class="row gy-4">
+          <div class="col-lg-6">
+            <div class="form-card p-4 rounded-4 shadow-sm">
+              <form id="feedbackForm" novalidate>
+                <div class="mb-3">
+                  <label for="fullName" class="form-label">Full Name</label>
+                  <input id="fullName" name="fullName" class="form-control" type="text" required />
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="email" class="form-label">Email</label>
+                  <input id="email" name="email" class="form-control" type="email" required />
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="password" class="form-label">Password</label>
+                  <input id="password" name="password" class="form-control" type="password" required />
+                  <div class="form-text password-strength">Strength: <span id="strengthText">N/A</span></div>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <div class="mb-3">
+                  <label for="message" class="form-label">Message</label>
+                  <textarea id="message" name="message" class="form-control" rows="4" required></textarea>
+                  <div class="invalid-feedback"></div>
+                </div>
+                <button class="btn btn-primary btn-lg" type="submit">Submit</button>
+              </form>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="live-preview p-4 rounded-4 shadow-sm">
+              <h3>Live Preview</h3>
+              <p class="text-muted">The form updates below as you type.</p>
+              <div class="preview-field"><strong>Name:</strong> <span id="previewName">-</span></div>
+              <div class="preview-field"><strong>Email:</strong> <span id="previewEmail">-</span></div>
+              <div class="preview-field"><strong>Password:</strong> <span id="previewPassword">-</span></div>
+              <div class="preview-field"><strong>Message:</strong> <span id="previewMessage">-</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </template>
+
+    <template id="submissions-template">
+      <section>
+        <h2>Recent Submissions</h2>
+        <p>All valid entries appear here instantly after submission.</p>
+        <div id="submissionList" class="submission-list"></div>
+      </section>
+    </template>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6HORyK+G50Ia0WvPO59Z9Xl3r5s6lwhcMfl6e+DopB23yn6S2ET" crossorigin="anonymous"></script>
+  </body>
+</html>

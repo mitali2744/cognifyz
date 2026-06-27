@@ -1,0 +1,15 @@
+{
+  "name": "cognifyz-task8",
+  "version": "1.0.0",
+  "description": "Level 4 Task 8 - Advanced server-side functionality",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "morgan": "^1.10.0",
+    "cors": "^2.8.5",
+    "uuid": "^9.0.0"
+  }
+}

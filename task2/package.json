@@ -1,0 +1,13 @@
+{
+  "name": "cognifyz-task2",
+  "version": "1.0.0",
+  "description": "Level 1 Task 2 - Inline styles, client/server validation, temporary storage",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.18.2"
+  }
+}

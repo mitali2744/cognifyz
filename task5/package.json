@@ -1,0 +1,13 @@
+{
+  "name": "cognifyz-task5",
+  "version": "1.0.0",
+  "description": "Level 3 Task 5 - REST API integration and front-end interaction",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^4.18.2"
+  }
+}

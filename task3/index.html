@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognifyz Task 3 - Responsive UI</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-mQ93GRfow0iq6UQ2kZThDczS1d2V7M8Q8IbNQam1hFUiwMF6i3z1pE7WQcnXcN+6"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero-section text-center text-white py-5">
+      <div class="container">
+        <h1 class="display-5">Cognifyz Task 3</h1>
+        <p class="lead">Advanced CSS styling and responsive web design with Bootstrap.</p>
+        <a class="btn btn-primary btn-lg mt-3" href="#features">Explore Features</a>
+      </div>
+    </header>
+
+    <main class="container py-5">
+      <section id="features" class="row gy-4">
+        <div class="col-lg-6">
+          <div class="feature-card p-4 rounded-4 shadow-sm h-100">
+            <h2>Responsive Design</h2>
+            <p>Layouts adapt seamlessly from mobile to desktop, using Bootstrap grid utilities and flexible CSS.</p>
+            <ul class="feature-list">
+              <li>Mobile-first breakpoints</li>
+              <li>Fluid cards and images</li>
+              <li>Modern spacing system</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="feature-card p-4 rounded-4 shadow-sm h-100">
+            <h2>Advanced Styling</h2>
+            <p>Using gradients, transitions, glassmorphism, and animated interactions for a polished experience.</p>
+            <ul class="feature-list">
+              <li>Hover states with smooth transitions</li>
+              <li>Glass effect panels</li>
+              <li>Custom typography and shadowing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="row align-items-center py-5 gy-4">
+        <div class="col-md-6">
+          <h2>Interactive layout sections</h2>
+          <p>Section cards, testimonial panels, and a responsive contact form make the page feel complete.</p>
+          <div class="row row-cols-1 row-cols-sm-2 g-3 mt-3">
+            <div class="col">
+              <div class="info-block p-3 rounded-4">
+                <h3>Fast</h3>
+                <p>Optimized visuals and clarity for quick reading.</p>
+              </div>
+            </div>
+            <div class="col">
+              <div class="info-block p-3 rounded-4">
+                <h3>Clean</h3>
+                <p>Minimal design with strong hierarchy and spacing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="testimonial-card rounded-5 p-4 shadow">
+            <div class="d-flex align-items-center mb-3">
+              <div class="avatar bg-primary text-white rounded-circle d-flex align-items-center justify-content-center">CT</div>
+              <div class="ms-3">
+                <h3 class="mb-0">Cognifyz Team</h3>
+                <small>Design Review</small>
+              </div>
+            </div>
+            <p class="mb-0">"This responsive module demonstrates a strong command of modern CSS, layout principles, and user-friendly design."</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact-section py-5">
+        <div class="row g-4">
+          <div class="col-lg-5">
+            <div class="contact-panel p-4 rounded-4 shadow-sm">
+              <h2>Get in touch</h2>
+              <p>Use the contact form to showcase responsive form styling and built-in validation states.</p>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form class="contact-form p-4 rounded-4 shadow-sm bg-white">
+              <div class="mb-3">
+                <label class="form-label" for="name">Name</label>
+                <input class="form-control" id="name" type="text" placeholder="Your Name" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" id="email" type="email" placeholder="you@example.com" required />
+              </div>
+              <div class="mb-3">
+                <label class="form-label" for="message">Message</label>
+                <textarea class="form-control" id="message" rows="4" placeholder="Tell us about your project" required></textarea>
+              </div>
+              <button class="btn btn-primary btn-lg" type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="text-center py-4 text-muted">
+      <p>Task 3 - Advanced CSS Styling and Responsive Design | Cognifyz</p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6HORyK+G50Ia0WvPO59Z9Xl3r5s6lwhcMfl6e+DopB23yn6S2ET" crossorigin="anonymous"></script>
+  </body>
+</html>

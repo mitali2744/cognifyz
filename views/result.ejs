@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submission Received</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fb;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 720px;
+        margin: 48px auto;
+        padding: 24px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 14px 28px rgba(44, 62, 80, 0.12);
+      }
+      h1 {
+        color: #1b263b;
+        margin-top: 0;
+      }
+      .detail {
+        padding: 16px;
+        background: #eff8ff;
+        border: 1px solid #b5d8f6;
+        border-radius: 8px;
+      }
+      .detail p {
+        margin: 10px 0;
+      }
+      a {
+        display: inline-block;
+        margin-top: 20px;
+        color: #2d9cdb;
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Submission Received</h1>
+      <div class="detail">
+        <p><strong>Full Name:</strong> <%= fullName %></p>
+        <p><strong>Email:</strong> <%= email %></p>
+        <p><strong>Message:</strong></p>
+        <p><%= message %></p>
+      </div>
+      <a href="/">Submit another response</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cognifyz Task 7 – Advanced API</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark px-4">
+  <a class="navbar-brand" href="#">⚡ Cognifyz Task 7</a>
+  <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="nav">
+    <ul class="navbar-nav ms-auto">
+      <li class="nav-item"><a class="nav-link" href="#quotes">Quotes</a></li>
+      <li class="nav-item"><a class="nav-link" href="#weather">Weather</a></li>
+      <li class="nav-item"><a class="nav-link" href="#jokes">Jokes</a></li>
+      <li class="nav-item"><a class="nav-link" href="#oauth">OAuth</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <h1>Advanced API Usage</h1>
+  <p>External API integration, rate limiting, server-side caching, OAuth 2.0 and full CRUD.</p>
+  <div>
+    <span class="pill">🚦 Rate Limiting</span>
+    <span class="pill">📦 Server Cache</span>
+    <span class="pill">🌐 External APIs</span>
+    <span class="pill">🔑 OAuth 2.0</span>
+  </div>
+</section>
+
+<!-- BODY -->
+<main class="page-body">
+
+  <!-- ── QUOTES ─────────────────────────────────── -->
+  <section id="quotes" class="mb-5">
+    <div class="section-title">💬 Internal Quotes API</div>
+    <div class="section-sub">Full CRUD with validation. Rate limit: 60 req/min globally.</div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="card p-4">
+          <h5 class="card-title mb-4">Add / Edit Quote</h5>
+          <input type="hidden" id="editQuoteId"/>
+          <div class="mb-3">
+            <label class="form-label">Quote Text</label>
+            <textarea id="quoteText" class="form-control" rows="3" placeholder="Enter an inspiring quote…"></textarea>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Author</label>
+            <input id="quoteAuthor" type="text" class="form-control" placeholder="Author name"/>
+          </div>
+          <div class="d-flex gap-2">
+            <button id="quoteSaveBtn" class="btn btn-primary flex-grow-1">Add Quote</button>
+            <button id="quoteCancelBtn" class="btn btn-outline-secondary d-none">Cancel</button>
+          </div>
+          <div id="quoteMsg" class="mt-3"></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h5 class="card-title mb-0">Saved Quotes</h5>
+            <button id="refreshQuotes" class="btn btn-outline-secondary btn-sm">↺ Refresh</button>
+          </div>
+          <div id="quoteList"><div class="text-muted text-center py-3">Loading…</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WEATHER ────────────────────────────────── -->
+  <section id="weather" class="mb-5">
+    <div class="section-title">🌤️ Live Weather — Open-Meteo</div>
+    <div class="section-sub">Free real weather data, no API key. Cached 5 min server-side. Rate limit: 10 req/min.</div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card p-4">
+          <label class="form-label fw-semibold">City Name</label>
+          <div class="input-group">
+            <input id="cityInput" type="text" class="form-control" value="Mumbai" placeholder="e.g. Mumbai"/>
+            <button id="fetchWeather" class="btn btn-primary">Get Weather</button>
+          </div>
+          <div class="text-muted small mt-2">Try: Pune, London, Tokyo, New York</div>
+        </div>
+      </div>
+      <div class="col-md-8">
+        <div id="weatherResult" class="card p-4 d-none">
+          <div id="weatherContent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── JOKES ──────────────────────────────────── -->
+  <section id="jokes" class="mb-5">
+    <div class="section-title">😄 Programming Jokes — JokeAPI</div>
+    <div class="section-sub">Fetches a random safe programming joke. Cached 5 min on server.</div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="card p-4 text-center">
+          <div id="jokeContent" class="joke-box">Click the button to fetch a joke!</div>
+          <button id="fetchJoke" class="btn btn-warning fw-bold px-5 py-2">😄 Get Joke</button>
+          <div id="jokeCacheNote" class="text-muted small mt-2 d-none"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── OAUTH ──────────────────────────────────── -->
+  <section id="oauth" class="mb-5">
+    <div class="section-title">🔑 OAuth 2.0 — How it Works</div>
+    <div class="section-sub">Served from <code>GET /api/oauth-info</code>. Click the button to load.</div>
+
+    <div id="oauthContent" class="row g-4 mb-3"></div>
+    <button id="loadOauth" class="btn btn-outline-primary px-4">Load OAuth Info</button>
+  </section>
+
+</main>
+
+<footer>Task 7 – Advanced API Usage & External API Integration | Cognifyz Technologies</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+</body>
+</html>

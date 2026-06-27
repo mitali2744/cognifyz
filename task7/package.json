@@ -1,0 +1,16 @@
+{
+  "name": "cognifyz-task7",
+  "version": "1.0.0",
+  "description": "Level 4 Task 7 - Advanced API usage and external API integration",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "node-fetch": "^2.7.0",
+    "morgan": "^1.10.0",
+    "cors": "^2.8.5"
+  }
+}

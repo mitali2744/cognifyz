@@ -1,0 +1,17 @@
+# Node modules (all tasks)
+node_modules/
+*/node_modules/
+
+# SQLite database file (contains user data)
+*.sqlite
+*.db
+
+# Environment files
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/

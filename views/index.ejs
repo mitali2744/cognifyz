@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cognifyz Task 1</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f5f7fb;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        max-width: 720px;
+        margin: 48px auto;
+        padding: 24px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 14px 28px rgba(44, 62, 80, 0.12);
+      }
+      h1 {
+        margin-top: 0;
+        color: #1b263b;
+      }
+      label {
+        display: block;
+        margin: 16px 0 8px;
+        color: #34495e;
+        font-weight: 600;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #dce3eb;
+        border-radius: 6px;
+        font-size: 16px;
+      }
+      button {
+        margin-top: 20px;
+        background: #2d9cdb;
+        color: white;
+        border: none;
+        padding: 14px 20px;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+      }
+      .errors {
+        margin-bottom: 16px;
+        padding: 16px;
+        background: #ffe6e6;
+        border: 1px solid #f5c6cb;
+        border-radius: 8px;
+        color: #922b21;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Cognifyz Task 1</h1>
+      <p>Submit the form below to demonstrate server-side rendering and basic form handling.</p>
+
+      <% if (errors && errors.length) { %>
+      <div class="errors">
+        <strong>Please fix the following:</strong>
+        <ul>
+          <% errors.forEach((error) => { %>
+          <li><%= error %></li>
+          <% }); %>
+        </ul>
+      </div>
+      <% } %>
+
+      <form action="/submit" method="POST">
+        <label for="fullName">Full Name</label>
+        <input id="fullName" name="fullName" type="text" value="<%= formData.fullName || '' %>" required />
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="<%= formData.email || '' %>" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required><%= formData.message || '' %></textarea>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </body>
+</html>
